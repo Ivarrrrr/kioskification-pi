@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Kiosk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <section id="config-screen">
+    <h1>Velg skjermbilde</h1>
+
+    <form id="config-form" autocomplete="off">
+      <label for="url-input">URL</label>
+      <input id="url-input" name="kiosk-url" type="text" tabindex="1" autocomplete="off"
+             spellcheck="false" autocapitalize="off"
+             placeholder="f.eks. kegger.lokalnett/kegger/display/sted">
+
+      <label for="refresh-select">Oppdateringsrate</label>
+      <select id="refresh-select" tabindex="2"></select>
+
+      <div id="start-row">
+        <button id="start-button" type="submit" tabindex="4">Start (Enter)</button>
+      </div>
+    </form>
+
+    <h2>Siste brukte</h2>
+    <div id="history-list" tabindex="3" role="listbox" aria-label="Siste brukte URL-er"></div>
+
+    <p id="countdown"></p>
+    <p id="error-msg" hidden></p>
+    <p id="hint">Bruk Tab / piltaster / Enter. Ingen mus nødvendig.</p>
+  </section>
+
+  <section id="display-screen" hidden>
+    <iframe id="display-frame" title="Kiosk-visning"></iframe>
+  </section>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

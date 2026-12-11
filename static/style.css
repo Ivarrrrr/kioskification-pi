@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  --bg: #10131a;
+  --panel: #1b2030;
+  --text: #eef1f7;
+  --muted: #8b93a7;
+  --accent: #4da3ff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+#config-screen {
+  width: 100vw;
+  height: 100vh;
+  padding: 6vh 8vw;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+h1 { font-size: 2.2rem; margin: 0 0 10px; }
+h2 { font-size: 1.2rem; margin: 20px 0 6px; color: var(--muted); font-weight: 600; }
+
+label {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+#url-input, #refresh-select, #start-button {
+  font-size: 1.3rem;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid #2b3245;
+  background: var(--panel);
+  color: var(--text);
+  width: 100%;
+}
+
+#url-input:focus, #refresh-select:focus, #start-button:focus, #history-list:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.35);
+}
+
+#start-row { display: flex; justify-content: flex-end; }
+#start-button {
+  width: auto;
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #06111f;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+#history-list {
+  border: 2px solid #2b3245;
+  border-radius: 10px;
+  background: var(--panel);
+  min-height: 60px;
+  max-height: 32vh;
+  overflow-y: auto;
+}
+
+#history-list .history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #262c3e;
+  font-size: 1.05rem;
+}
+#history-list .history-item:last-child { border-bottom: none; }
+#history-list .history-item .url {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#history-list .history-item .refresh { color: var(--muted); white-space: nowrap; }
+#history-list .history-item.selected {
+  background: rgba(77, 163, 255, 0.18);
+}
+#history-list .empty {
+  padding: 14px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+#countdown { color: var(--accent); min-height: 1.4em; font-size: 1.05rem; }
+#error-msg {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid rgba(255, 107, 107, 0.4);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+#hint { color: var(--muted); font-size: 0.85rem; margin-top: auto; }
+
+#display-screen {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+#display-frame {
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  display: block;
+}
+
+/* IMPORTANT: #config-screen above sets `display: flex`, and an ID selector
+   beats the browser's own built-in `[hidden] { display: none }` rule on
+   specificity alone - so without this, toggling the `hidden` property in
+   JS adds/removes the attribute but the screen never actually disappears
+   (this was the actual cause of "nothing happens when I press Enter": the
+   switch to the display screen was working perfectly server- and JS-side,
+   it was just invisible underneath the config screen, which never hid).
+   Keep any element that's toggled via `.hidden` free of this trap, or add
+   an explicit `[hidden]` override like this one. */
+#config-screen[hidden],
+#display-screen[hidden] {
+  display: none;
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=kiosk-rpi onsite hotkey (F2 reopens the config menu)
+After=kiosk-app.service
+Requires=kiosk-app.service
+
+[Service]
+Type=simple
+# Needs read access to /dev/input/event* for the attached keyboard - either
+# run as root (simplest, shown here) or add the kiosk user to the 'input'
+# group and set User=kiosk/Group=kiosk instead.
+ExecStart=/usr/bin/actkbd -c /opt/kiosk-rpi/actkbd.conf -s
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

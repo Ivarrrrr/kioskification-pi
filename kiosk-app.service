@@ -1,0 +1,23 @@
+[Unit]
+Description=kiosk-rpi backend (Flask - serves the config/display page)
+After=network.target local-fs.target
+Wants=network.target
+
+[Service]
+Type=simple
+# Dedicated, unprivileged account - this backend only ever reads/writes its
+# own state/history.json, it never needs root or any hardware access.
+User=kiosk
+Group=kiosk
+
+WorkingDirectory=/opt/kiosk-rpi
+Environment=PYTHONUNBUFFERED=1
+Environment=KIOSK_STATE_DIR=/opt/kiosk-rpi/state
+Environment=KIOSK_PORT=8080
+ExecStart=/opt/kiosk-rpi/venv/bin/python3 /opt/kiosk-rpi/app.py
+
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

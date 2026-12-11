@@ -1,0 +1,14 @@
+# Python virtualenv - machine-specific, regenerate with:
+#   python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+venv/
+__pycache__/
+*.pyc
+
+# Runtime state (URL history) - generated locally per-deployment, not
+# source code. MODE itself is already memory-only by design (see app.py);
+# history.json is the one thing that *is* persisted to disk, deliberately
+# excluded here so a fresh clone doesn't carry over someone else's history.
+state/
+
+.DS_Store
+.env
